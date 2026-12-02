@@ -95,10 +95,14 @@ The goal of this analysis is to uncover meaningful patterns in Apple's global sa
 ```
 Apple-Global-Sales-Data-Analysis/
 │
-├── Untitled12.ipynb              # Main analysis notebook (Google Colab)
-├── apple_global_sales_dataset.csv  # Dataset (loaded in Colab)
-├── Screen-Recording (2).mp4     # Demo/walkthrough video
-└── README.md                    # Project documentation
+├── Untitled12.ipynb                   # Main exploratory notebook (Google Colab)
+├── apple_sales_analysis.py            # Modular EDA, KPI aggregation, plotting & CLI
+├── tests/
+│   └── test_apple_sales_analysis.py   # Automated unit & integration tests (pytest)
+├── requirements.txt                   # Python dependencies
+├── .gitignore                         # Ignores caches, virtualenvs, and generated charts
+├── Screen-Recording (2).mp4           # Demo/walkthrough video
+└── README.md                          # Project documentation
 ```
 
 ---
@@ -130,6 +134,11 @@ Apple-Global-Sales-Data-Analysis/
 ### 5. 💱 FX Rate Impact on Revenue (Line Plot)
 - Plotted a **line chart** showing how **exchange rate to USD** affects **local currency revenue**
 - Used `kind="line"` with `sns.relplot()` to surface currency-driven revenue effects
+
+### 6. 🧩 Modular Script & Extended KPI Breakdown (`apple_sales_analysis.py`)
+- Standardized **regional revenue aggregation on `revenue_usd`** (avoiding mixing different local currencies across countries)
+- Added data cleaning (`clean_sales_data`), **product category performance**, **sales channel & customer segment breakdowns**, **chronological quarterly trends**, and **FX impact summary**
+- Added headless-safe chart generation (`price_vs_discount.png`, `revenue_by_region.png`, `category_performance.png`, `quarterly_revenue_trend.png`) and a CLI runner
 
 ---
 
@@ -186,17 +195,29 @@ Apple-Global-Sales-Data-Analysis/
 3. Upload `apple_global_sales_dataset.csv` to the Colab session storage
 4. Run all cells sequentially
 
-### Option 2: Local Jupyter Notebook
+### Option 2: Run the Modular Python CLI
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Rajapakshaminindu/Apple-Global-Sales-Data-Analysis.git
 cd Apple-Global-Sales-Data-Analysis
 
 # 2. Install dependencies
-pip install pandas matplotlib seaborn jupyter
+pip install -r requirements.txt
 
-# 3. Launch Jupyter
+# 3. Run the full EDA pipeline and save charts to outputs/
+python apple_sales_analysis.py --data apple_global_sales_dataset.csv --output-dir outputs
+
+# Or print summary tables without generating PNG files
+python apple_sales_analysis.py --data apple_global_sales_dataset.csv --no-plots
+```
+
+### Option 3: Local Jupyter Notebook & Automated Tests
+```bash
+# Launch the notebook
 jupyter notebook Untitled12.ipynb
+
+# Run the unit and integration test suite
+python -m pytest -v
 ```
 
 > **Prerequisites:** Python 3.x, pip
